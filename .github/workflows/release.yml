@@ -225,7 +225,7 @@ jobs:
           name: release-bundle-${{ github.sha }}
           path: release-bundle/
       - name: Create GitHub release
-        uses: tsilva/.github/.github/actions/publish-github-package-release@59d5769b469fa2b1cdcd463e7484c0215f959dc6
+        uses: tsilva/.github/.github/actions/publish-github-package-release@68c58730521d6e816c62926c3c0d77616f60cb70
         with:
           tag: ${{ needs.build.outputs.tag }}
           asset-directory: release-bundle/dist
@@ -245,7 +245,7 @@ jobs:
           name: release-bundle-${{ github.sha }}
           path: release-bundle/
       - name: Validate the GitHub release inputs
-        uses: tsilva/.github/.github/actions/publish-github-package-release@59d5769b469fa2b1cdcd463e7484c0215f959dc6
+        uses: tsilva/.github/.github/actions/publish-github-package-release@68c58730521d6e816c62926c3c0d77616f60cb70
         with:
           tag: workflow-validation-${{ github.run_id }}-${{ github.run_attempt }}
           asset-directory: release-bundle/dist
