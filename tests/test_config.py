@@ -32,7 +32,10 @@ class TestGetDefaultModel:
 
     def test_not_set(self):
         with patch.dict(os.environ, {}, clear=True):
-            assert get_default_model("text") is None
+            for category in ("text", "code", "vision"):
+                assert get_default_model(category) == "codex/latest-sol"
+            for category in ("image", "embedding"):
+                assert get_default_model(category) is None
 
     def test_unknown_category(self):
         assert get_default_model("unknown") is None

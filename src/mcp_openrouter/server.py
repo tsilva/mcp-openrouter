@@ -86,7 +86,7 @@ def _chat(
         messages: Multi-turn conversation as a list of {role, content} dicts
             (provide either prompt or messages, not both)
         model: Model identifier (e.g., "anthropic/claude-sonnet-4", "openai/gpt-4o").
-            If not specified, uses DEFAULT_TEXT_MODEL environment variable.
+            If not specified, uses DEFAULT_TEXT_MODEL or codex/latest-sol.
         system: Optional system prompt to set context
         max_tokens: Maximum tokens in response (model default if not specified)
         temperature: Sampling temperature 0-2 (model default if not specified)

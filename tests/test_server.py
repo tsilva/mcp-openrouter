@@ -75,10 +75,12 @@ class TestChatTool:
         with pytest.raises(ValueError, match="must be provided"):
             chat(model="m/x")
 
-    def test_raises_if_no_model_and_no_default(self):
+    @patch("mcp_openrouter.server.get_client")
+    def test_uses_latest_sol_without_a_configured_model(self, mock_gc):
+        mock_gc.return_value.chat.return_value = _mock_chat_response()
         with patch.dict(os.environ, {}, clear=True):
-            with pytest.raises(ValueError, match="No model"):
-                chat(prompt="hi")
+            chat(prompt="hi")
+        assert mock_gc.return_value.chat.call_args.args[0] == "codex/latest-sol"
 
     @patch("mcp_openrouter.server.get_client")
     def test_system_prompt_prepended(self, mock_gc):

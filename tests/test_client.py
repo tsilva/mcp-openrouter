@@ -83,6 +83,20 @@ class TestRequest:
             with pytest.raises(Exception, match="timed out"):
                 client._request("POST", "endpoint", {}, max_retries=2)
 
+    def test_chat_read_timeout_does_not_duplicate_inference(self, client):
+        with patch("requests.post", side_effect=requests.ReadTimeout) as post:
+            with pytest.raises(TimeoutError, match="may still be running"):
+                client.chat("codex/latest-sol", [])
+        post.assert_called_once()
+        assert post.call_args.kwargs["timeout"] == (10, 1320)
+
+    def test_chat_can_retry_a_connect_timeout(self, client):
+        ok = MagicMock(status_code=200)
+        ok.json.return_value = {"choices": []}
+        with patch("requests.post", side_effect=[requests.ConnectTimeout, ok]) as post:
+            assert client.chat("codex/latest-sol", []) == {"choices": []}
+        assert post.call_count == 2
+
     def test_network_error_raises_immediately(self, client):
         with patch(
             "requests.post",

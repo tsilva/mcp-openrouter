@@ -66,7 +66,7 @@ real gateway tokens from `--api-key` or `AGENTBRIDGE_API_KEY` before changing ho
 configuration; it persists only a non-secret marker. Authenticated remote gateways
 need a separately reviewed proxy profile.
 
-Optional defaults make the `model` parameter optional for matching tools:
+Chat defaults to `codex/latest-sol`. An explicit model takes priority over configured defaults. Image generation and embeddings still require a model or a configured default.
 
 ```bash
 DEFAULT_TEXT_MODEL=google/gemini-3-pro-image-preview
@@ -131,6 +131,13 @@ access token; upstream OpenRouter credentials are managed only by AgentBridge.
 Existing model choices are preserved and gain the gateway's `openrouter/`
 namespace on requests. Image generation and embeddings require the gateway
 application routes; there is no direct-provider fallback.
+
+The chat client allows 10 seconds to connect and 22 minutes to wait for
+response data. This covers the gateway's default queue and inference limits
+plus model discovery. A connection timeout can be retried. After a read
+timeout, the client leaves the original request alone because it may still be
+running. Check AgentBridge Monitor before sending it again. The calling MCP
+host may also enforce its own deadline.
 
 ## License
 

@@ -10,6 +10,10 @@ import requests
 
 from .agentbridge import base_url, model_id
 
+# Allow AgentBridge's default 600s queue and 600s inference budgets, plus
+# catalog discovery and transport overhead. Keep connection failures fast.
+CHAT_TIMEOUT = (10, 1320)
+
 
 class OpenRouterClient:
     """Client for the OpenRouter API."""
@@ -50,6 +54,7 @@ class OpenRouterClient:
         if payload is not None and "model" in payload:
             payload = {**payload, "model": model_id(payload["model"])}
 
+        chat = method == "POST" and endpoint == "chat/completions"
         for attempt in range(max_retries):
             try:
                 if method == "GET":
@@ -61,7 +66,10 @@ class OpenRouterClient:
                     )
                 else:
                     response = requests.post(
-                        url, headers=self.headers, json=payload, timeout=120
+                        url,
+                        headers=self.headers,
+                        json=payload,
+                        timeout=CHAT_TIMEOUT if chat else 120,
                     )
 
                 if response.status_code == 200:
@@ -90,7 +98,12 @@ class OpenRouterClient:
                 msg = error_messages.get(code, message)
                 raise Exception(f"OpenRouter error {code}: {msg}")
 
-            except requests.exceptions.Timeout:
+            except requests.exceptions.Timeout as exc:
+                # Only a connect timeout proves the chat was never submitted.
+                if chat and not isinstance(exc, requests.exceptions.ConnectTimeout):
+                    raise TimeoutError(
+                        "AgentBridge chat timed out. The request may still be running."
+                    ) from exc
                 if attempt < max_retries - 1:
                     continue
                 raise Exception("Request timed out after retries")
