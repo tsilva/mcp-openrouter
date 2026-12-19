@@ -6,6 +6,12 @@
   <!-- repo-tagline:end -->
 </p>
 
+<p align="center">
+  <a href="https://pypi.org/project/mcp-openrouter/"><img src="https://img.shields.io/pypi/v/mcp-openrouter?label=PyPI" alt="Latest mcp-openrouter version on PyPI" /></a>
+  <a href="https://github.com/tsilva/mcp-openrouter/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/Python-%E2%89%A53.10-blue" alt="Python 3.10 or newer" /></a>
+  <a href="https://github.com/tsilva/mcp-openrouter/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT license" /></a>
+</p>
+
 <!-- mcp-name: io.github.tsilva/mcp-openrouter -->
 
 mcp-openrouter adds OpenRouter chat, images, embeddings, and model discovery
