@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: tsilva/.github/.github/actions/setup-python-uv@8fe53f0c4e69f3a47ffe753516ea1e5b0ebb9b45
+      - uses: tsilva/.github/.github/actions/setup-python-uv@0fe5660cbfb9aa3b9f701ea30fbdc08b6e043416
         with:
           python-version: "3.12"
           enable-cache: "auto"
@@ -89,7 +89,7 @@ jobs:
           else
             echo "tag_exists=false" >> "$GITHUB_OUTPUT"
           fi
-      - uses: tsilva/.github/.github/actions/setup-python-uv@8fe53f0c4e69f3a47ffe753516ea1e5b0ebb9b45
+      - uses: tsilva/.github/.github/actions/setup-python-uv@0fe5660cbfb9aa3b9f701ea30fbdc08b6e043416
         if: github.event_name == 'workflow_dispatch' || steps.check-version.outputs.tag_exists == 'false'
         with:
           uv-only: "true"
